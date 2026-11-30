@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Validate Compose configuration
+        env:
+          POSTGRES_DB: shortener_test
+          POSTGRES_USER: shortener_user
+          POSTGRES_PASSWORD: shortener_password
+        run: docker compose config -q
+
+      - name: Build Docker image
+        run: docker build -t shortener-devops:ci .

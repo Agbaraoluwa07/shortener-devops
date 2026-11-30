@@ -5,24 +5,9 @@ Deploying a containerized URL shortener stack on an AWS EC2 Ubuntu server using 
 ARCHITECTURE
 
 HTTP traffic comes in on port 80 through Nginx, gets forwarded over the internal Docker network to the app on port 8000, and uses PostgreSQL for persistent storage and Redis for caching.
+<img width="2816" height="1536" alt="Gemini_Generated_Image_vsow7svsow7svsow" src="https://github.com/user-attachments/assets/8e096ac0-4de5-4ee3-bf2f-e02a8190c5f6" />
 
-Client (HTTP :80)
-       |
-       v
-+----------------------+
-| nginx (:80)          |  nginx:1.27-alpine
-+----------+-----------+
-           | proxy_pass http://app:8000
-           v
-+----------------------+
-| app (:8000)          |  agbaraoluwa07/shortener-devops:latest
-+-----+----------+-----+
-      |          |
-      v          v
-+----------+ +------------+
-| redis    | | db         |  Volume: pgdata
-| redis:7  | | postgres:16|
-+----------+ +------------+
+
 
 SERVICES
 
